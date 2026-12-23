@@ -1,0 +1,6 @@
+<!-- Contains user-visible Android labels shared by the activity and wallpaper service. -->
+<!-- Keep product naming and system wallpaper prompts centralized for localization. -->
+<resources>
+    <string name="app_name">Wallpaper Change App</string>
+    <string name="live_wallpaper_name">Wallpaper Change App video</string>
+</resources>

@@ -1,0 +1,8 @@
+# Excludes generated Gradle/Android build output and machine-specific local configuration.
+# Never check local signing files or environment-only Android SDK paths into source control.
+.gradle/
+**/build/
+local.properties
+*.jks
+*.keystore
+.idea/

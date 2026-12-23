@@ -1,0 +1,6 @@
+<!-- Keeps Android system-bar colors in one place alongside the Compose theme palette. -->
+<!-- Update these values with the UI palette when refreshing the app's light theme. -->
+<resources>
+    <color name="sky_blue_mist">#E1F5FE</color>
+    <color name="wallpaper_white">#FFFFFF</color>
+</resources>

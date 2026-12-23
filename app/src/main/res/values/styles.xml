@@ -1,0 +1,11 @@
+<!-- Provides the light-only system window theme used before Compose is drawn. -->
+<!-- Compose colors and typography are defined in the dedicated app theme file. -->
+<resources>
+    <style name="Theme.WallpaperChange" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">@color/sky_blue_mist</item>
+        <item name="android:navigationBarColor">@color/wallpaper_white</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>

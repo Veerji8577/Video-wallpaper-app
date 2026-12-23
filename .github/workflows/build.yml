@@ -1,1 +1,79 @@
+# Builds and tests the Android app on pushes, pull requests, or manual dispatch.
+# A signed release is produced only when the four Android signing secrets are available.
+name: Android build
 
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 || secrets.KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD || secrets.KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS || secrets.KEY_ALIAS || secrets.KEY_NAME }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD || secrets.KEY_PASSWORD }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v5
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: ""
+          accept-android-sdk-licenses: true
+          log-accepted-android-sdk-licenses: false
+
+      - name: Install Android 35 platform
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run unit tests and build debug APK
+        run: ./gradlew --no-daemon testDebugUnitTest assembleDebug
+
+      - name: Build signed release APK and App Bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$ANDROID_KEYSTORE_BASE64" || -z "$ANDROID_KEYSTORE_PASSWORD" ||
+                -z "$ANDROID_KEY_ALIAS" || -z "$ANDROID_KEY_PASSWORD" ]]; then
+            echo "Signing secrets are incomplete; only the debug APK will be uploaded."
+            echo "See README.md for the required GitHub Actions secret names."
+            exit 0
+          fi
+
+          umask 077
+          signing_file="$RUNNER_TEMP/wallpaper-release.jks"
+          trap 'rm -f "$signing_file"' EXIT
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$signing_file"
+
+          ./gradlew --no-daemon \
+            -PWALLPAPER_KEYSTORE_FILE="$signing_file" \
+            -PWALLPAPER_KEYSTORE_PASSWORD="$ANDROID_KEYSTORE_PASSWORD" \
+            -PWALLPAPER_KEY_ALIAS="$ANDROID_KEY_ALIAS" \
+            -PWALLPAPER_KEY_PASSWORD="$ANDROID_KEY_PASSWORD" \
+            assembleRelease bundleRelease
+
+      - name: Upload APKs and App Bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: wallpaper-change-android
+          path: |
+            app/build/outputs/apk/**/*.apk
+            app/build/outputs/bundle/**/*.aab
+          if-no-files-found: error
+          retention-days: 14

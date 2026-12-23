@@ -1,0 +1,5 @@
+<!-- Connects Android's live wallpaper picker to the in-app video wallpaper service. -->
+<!-- The service reads the selected gallery video and its muted-by-default audio setting. -->
+<wallpaper xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/live_wallpaper_name"
+    android:thumbnail="@drawable/ic_launcher" />

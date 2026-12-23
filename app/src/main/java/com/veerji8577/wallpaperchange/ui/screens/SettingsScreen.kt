@@ -101,4 +101,5 @@ fun SettingsScreen(
                 style = MaterialTheme.typography.body2
             )
         }
+    }
 }

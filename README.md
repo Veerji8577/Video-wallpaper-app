@@ -47,6 +47,7 @@ The CI workflow runs the unit tests and creates a debug APK. When signing secret
 |---|---|---|
 | `MainActivity.kt` | App state, runtime permissions, feature navigation and apply/share wiring | Adding a top-level flow or changing app-level permissions |
 | `core/model/WallpaperMedia.kt` | Gallery item types and 200 MiB boundary logic | Changing media metadata or the video-size policy |
+| `WallpaperChangeApplication.kt` | Configures image and video thumbnail decoding | Changing Coil media decoders |
 | `features/gallery/GalleryRepository.kt` | Reads images/videos from MediaStore | Changing gallery query or sort behavior |
 | `features/wallpaper/WallpaperApplyManager.kt` | Applies images and launches Android live-wallpaper setup | Changing apply destinations or validation |
 | `features/wallpaper/VideoWallpaperService.kt` | Video playback, loop behavior, and muted-by-default audio | Changing live wallpaper playback |

@@ -191,8 +191,8 @@ private fun WallpaperChangeApp(activity: Activity) {
                     audioEnabled = enabled
                     preferences.edit().putBoolean(VideoWallpaperService.KEY_AUDIO_ENABLED, enabled).apply()
                 },
-                onApply = {
-                    if (applying) return@WallpaperPreviewScreen
+                onApply = onApply@{
+                    if (applying) return@onApply
                     applying = true
                     scope.launch {
                         try {

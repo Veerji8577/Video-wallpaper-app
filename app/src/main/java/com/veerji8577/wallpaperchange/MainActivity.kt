@@ -10,6 +10,7 @@ import android.os.Build
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
@@ -84,6 +85,10 @@ private fun WallpaperChangeApp(activity: Activity) {
         mutableStateOf(preferences.getBoolean(VideoWallpaperService.KEY_AUDIO_ENABLED, false))
     }
     var applying by remember { mutableStateOf(false) }
+
+    BackHandler(enabled = selectedMedia != null) {
+        selectedMedia = null
+    }
 
     val galleryPermissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
